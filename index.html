@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Highlight</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #174f70;
+      --secondary: #6f9cb5;
+      --text: #2d5d79;
+      --white: #ffffff;
+      --soft-blue: #eef6fb;
+      --line: #9bbbd0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(87, 154, 190, 0.24), transparent 34%),
+        linear-gradient(135deg, #f7fbfd 0%, #eaf3f8 45%, #f8fbfd 100%);
+      padding: 50px 24px 80px;
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    /* YEAR GALLERY */
+    .year-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 22px;
+      margin-bottom: 85px;
+    }
+
+    .year-card {
+      position: relative;
+      height: 180px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+      transition: 0.35s ease;
+      background: #d8e4eb;
+    }
+
+    .year-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 38px rgba(0,0,0,0.18);
+    }
+
+    .year-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.45s ease;
+    }
+
+    .year-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .year-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.66), rgba(0,0,0,0.08));
+    }
+
+    .year-card span {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 34px;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.55);
+    }
+
+    .last-row-center {
+      grid-column: 2 / span 3;
+      width: 62%;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    /* TITLE */
+    .section-title {
+      position: relative;
+      text-align: center;
+      padding-top: 26px;
+      margin-bottom: 40px;
+    }
+
+    .section-title::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #8cb2c6, transparent);
+    }
+
+    .section-title h2 {
+      color: var(--primary);
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .section-title .line {
+      width: 64px;
+      height: 4px;
+      border-radius: 30px;
+      background: var(--secondary);
+      margin: 16px auto 0;
+    }
+
+    /* PROJECT TABS */
+    .project-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 36px;
+    }
+
+    .tab-card {
+      position: relative;
+      height: 245px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 4px solid transparent;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.15);
+      transition: 0.35s ease;
+      background: #d8e4eb;
+    }
+
+    .tab-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .tab-card.active {
+      border-color: var(--primary);
+    }
+
+    .tab-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s ease;
+    }
+
+    .tab-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .tab-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.32), transparent 50%);
+    }
+
+    .check {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      z-index: 3;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    .tab-card.active .check {
+      display: flex;
+    }
+
+    /* DETAIL BOX */
+    .detail-box {
+      background: rgba(255,255,255,0.96);
+      border-radius: 24px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 30px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+
+    .detail-left h4 {
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .main-image {
+      position: relative;
+      height: 370px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+      background: #d8e4eb;
+    }
+
+    .main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.94);
+      color: var(--primary);
+      font-size: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+      transition: 0.2s ease;
+    }
+
+    .slide-btn:hover {
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .prev { left: 16px; }
+    .next { right: 16px; }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .thumbs img {
+      width: 100%;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 3px solid transparent;
+      opacity: 0.72;
+      transition: 0.25s ease;
+      background: #d8e4eb;
+    }
+
+    .thumbs img:hover {
+      transform: translateY(-3px);
+      opacity: 1;
+    }
+
+    .active-thumb {
+      border-color: var(--primary) !important;
+      opacity: 1 !important;
+      box-shadow: 0 8px 18px rgba(31,98,133,0.22);
+    }
+
+    .detail-right {
+      padding-top: 40px;
+    }
+
+    .detail-right h3 {
+      color: var(--primary);
+      font-size: 34px;
+      line-height: 1.1;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .description {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #315f7b;
+      margin-bottom: 30px;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 20px;
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .info-row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .info-row strong {
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .info-row span {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #315f7b;
+    }
+
+    @media(max-width: 980px) {
+      .year-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .last-row-center {
+        grid-column: auto;
+        width: auto;
+        display: contents;
+      }
+
+      .project-tabs,
+      .detail-box {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-right {
+        padding-top: 10px;
+      }
+    }
+
+    @media(max-width: 640px) {
+      body {
+        padding: 34px 14px 60px;
+      }
+
+      .year-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      .year-card {
+        height: 130px;
+      }
+
+      .year-card span {
+        font-size: 24px;
+      }
+
+      .tab-card {
+        height: 190px;
+      }
+
+      .main-image {
+        height: 240px;
+      }
+
+      .thumbs img {
+        height: 54px;
+      }
+
+      .detail-right h3 {
+        font-size: 28px;
+      }
+
+      .info-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="year-grid" id="yearGrid"></div>
+
+    <div class="section-title">
+      <h2>HIGHLIGHT PROJECT</h2>
+      <div class="line"></div>
+    </div>
+
+    <div class="project-tabs" id="projectTabs"></div>
+
+    <div class="detail-box">
+      <div class="detail-left">
+        <h4>selected Project</h4>
+
+        <div class="main-image">
+          <button class="slide-btn prev" onclick="prevImage()">‹</button>
+          <img id="mainImage" src="" alt="Selected Project">
+          <button class="slide-btn next" onclick="nextImage()">›</button>
+        </div>
+
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+
+      <div class="detail-right">
+        <h3 id="projectTitle"></h3>
+        <p class="description" id="projectDescription"></p>
+
+        <div class="info-row">
+          <strong>Destination</strong>
+          <span id="projectDestination"></span>
+        </div>
+
+        <div class="info-row">
+          <strong>Cargo</strong>
+          <span id="projectCargo"></span>
+        </div>
+
+        <div class="info-row">
+          <strong>Operation Type</strong>
+          <span id="projectOperation"></span>
+        </div>
+
+        <div class="info-row">
+          <strong>Project Highlight</strong>
+          <span id="projectHighlight"></span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const yearProjects = [
+      { year: '2009', img: 'images/2009.jpg' },
+      { year: '2010', img: 'images/2010.jpg' },
+      { year: '2011', img: 'images/2011.jpg' },
+      { year: '2012', img: 'images/2012.jpg' },
+      { year: '2013', img: 'images/2013.jpg' },
+      { year: '2014', img: 'images/2014.jpg' },
+      { year: '2015', img: 'images/2015.jpg' },
+      { year: '2016', img: 'images/2016.jpg' },
+      { year: '2017', img: 'images/2017.jpg' },
+      { year: '2018', img: 'images/2018.jpg' },
+      { year: '2019', img: 'images/2019.jpg' },
+      { year: '2020', img: 'images/2020.jpg' },
+      { year: '2021', img: 'images/2021.jpg' },
+      { year: '2022', img: 'images/2022.jpg' },
+      { year: '2023', img: 'images/2023.jpg' },
+      { year: '2024', img: 'images/2024.jpg' },
+      { year: '2025', img: 'images/2025.jpg' }
+    ];
+
+    const projects = [
+      {
+        title: 'LPG PROJECT',
+        tabImage: 'images/lpg-project/lpg1.jpg',
+        images: [
+          'images/lpg-project/lpg1.jpg',
+          'images/lpg-project/lpg2.jpg',
+          'images/lpg-project/lpg3.jpg',
+          'images/lpg-project/lpg4.jpg',
+          'images/lpg-project/lpg5.jpg'
+        ],
+        description: 'The operation involved the mobilization of oversized LPG components from fabrication yards to project destinations with limited port infrastructure, requiring detailed marine planning, cargo securing, and coordinated loading operations. Through experienced project management and flexible vessel deployment, Taruna ensured efficient and safe delivery under challenging geographical and operational conditions.',
+        destination: 'Tg. Api-Api - Tg. Pandan',
+        cargo: 'LPG Equipments',
+        operation: 'Offshore & Remote Area Delivery',
+        highlight: 'Safe transportation of oversized LPG cargo to infrastructure-limited locations'
+      },
+      {
+        title: 'MINING PROJECT',
+        tabImage: 'images/dt-project/dt1.jpg',
+        images: [
+          'images/dt-project/dt1.jpg',
+          'images/dt-project/dt2.jpg',
+          'images/dt-project/dt3.jpg',
+          'images/dt-project/dt4.jpg',
+          'images/dt-project/dt5.jpg'
+        ],
+        description: 'Dump truck transportation project to support mining and construction operations in various regions of Indonesia. The mobilization process is carried out using heavy equipment transportation methods with integrated logistics planning to ensure safe, efficient, and timely delivery to operational locations.',
+        destination: 'Jakarta - Banjarmasin',
+        cargo: 'HD 785',
+        operation: 'Mining Logistics & Heavy Cargo Transportation',
+        highlight: 'Mobilization heavy equipment to support mining operations through reliable, safe and efficient marine logistics services.'
+      },
+      {
+        title: 'PROJECT CARGO',
+        tabImage: 'images/mixed-project/mix1.jpg',
+        images: [
+          'images/mixed-project/mix1.jpg',
+          'images/mixed-project/mix2.jpg',
+          'images/mixed-project/mix3.jpg',
+          'images/mixed-project/mix4.jpg',
+          'images/mixed-project/mix5.jpg'
+        ],
+        description: 'This project involves mobilizing excavators, dump trucks, and various heavy equipment to support mining and infrastructure development activities in Indonesia. Transportation operations are conducted using an integrated marine logistics system to ensure safe, efficient, and timely delivery to project sites.',
+        destination: 'Jakarta - Kabaena',
+        cargo: 'Dump Truck, Excavator, etc.',
+        operation: 'Mining Logistics & Heavy Cargo Transportation',
+        highlight: 'Mobilization of excavators, dump trucks, and heavy equipment to support mining activities in Indonesia'
+      }
+    ];
+
+    let selectedProject = 0;
+    let selectedImage = 0;
+
+    const yearGrid = document.getElementById('yearGrid');
+    const projectTabs = document.getElementById('projectTabs');
+    const thumbs = document.getElementById('thumbs');
+
+    function renderYears() {
+      const firstFifteen = yearProjects.slice(0, 15).map(item => `
+        <div class="year-card">
+          <img src="${item.img}" alt="Project ${item.year}">
+          <span>${item.year}</span>
+        </div>
+      `).join('');
+
+      const lastTwo = yearProjects.slice(15).map(item => `
+        <div class="year-card">
+          <img src="${item.img}" alt="Project ${item.year}">
+          <span>${item.year}</span>
+        </div>
+      `).join('');
+
+      yearGrid.innerHTML = firstFifteen + `<div class="last-row-center">${lastTwo}</div>`;
+    }
+
+    function renderTabs() {
+      projectTabs.innerHTML = projects.map((project, index) => `
+        <div class="tab-card ${index === selectedProject ? 'active' : ''}" onclick="selectProject(${index})">
+          <img src="${project.tabImage}" alt="${project.title}">
+          <div class="check">✓</div>
+        </div>
+      `).join('');
+    }
+
+    function renderDetail() {
+      const project = projects[selectedProject];
+
+      document.getElementById('mainImage').src = project.images[selectedImage];
+      document.getElementById('projectTitle').textContent = project.title;
+      document.getElementById('projectDescription').textContent = project.description;
+      document.getElementById('projectDestination').textContent = project.destination;
+      document.getElementById('projectCargo').textContent = project.cargo;
+      document.getElementById('projectOperation').textContent = project.operation;
+      document.getElementById('projectHighlight').textContent = project.highlight;
+
+      thumbs.innerHTML = project.images.map((img, index) => `
+        <img src="${img}" class="${index === selectedImage ? 'active-thumb' : ''}" onclick="selectImage(${index})" alt="Thumbnail ${index + 1}">
+      `).join('');
+    }
+
+    function selectProject(index) {
+      selectedProject = index;
+      selectedImage = 0;
+      renderTabs();
+      renderDetail();
+    }
+
+    function selectImage(index) {
+      selectedImage = index;
+      renderDetail();
+    }
+
+    function nextImage() {
+      const total = projects[selectedProject].images.length;
+      selectedImage = (selectedImage + 1) % total;
+      renderDetail();
+    }
+
+    function prevImage() {
+      const total = projects[selectedProject].images.length;
+      selectedImage = (selectedImage - 1 + total) % total;
+      renderDetail();
+    }
+
+    renderYears();
+    renderTabs();
+    renderDetail();
+  </script>
+</body>
+</html>
